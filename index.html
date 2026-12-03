@@ -49,12 +49,12 @@ const NEGOCIO = {
    ===================================================================== */
 const MENU = [
   {
-    categoria: "Combos",
+    categoria: "Picadas",
     destacada: true,
     productos: [
-      { nombre: "Combo Exquisito", descripcion: "Hamburguesa sencilla, papas a la francesa y gaseosa personal.", precio: 24000, etiqueta: "El más pedido", foto: "" },
-      { nombre: "Combo Perro", descripcion: "Perro sencillo, papas a la francesa y gaseosa personal.", precio: 20000, etiqueta: "", foto: "" },
-      { nombre: "Combo Pareja", descripcion: "Dos hamburguesas sencillas, papas grandes y gaseosa de 1,5 L.", precio: 45000, etiqueta: "Para compartir", foto: "" }
+      { nombre: "Picada Sencilla", descripcion: "Papas a la francesa, chorizo, lechuga, ripio, salsas y  carne de cerdo.", precio: 17000, etiqueta: "El más pedido", foto: "" },
+      { nombre: "Picada Especial", descripcion: "Papas a la francesa, chorizo, lechuga, ripio, salsas, queso costeño y carne de cerdo.", precio: 25000, etiqueta: "", foto: "" },
+      { nombre: "Picada De la casa", descripcion: "Papas a la francesa, salchicha, lechuga, ripio, salsas, queso costeño y carne de cerdo.", precio: 38000, etiqueta: "Para compartir", foto: "" }
     ]
   },
   {
@@ -67,19 +67,19 @@ const MENU = [
     ]
   },
   {
-    categoria: "Perros calientes",
+    categoria: "Suizos",
     productos: [
-      { nombre: "Perro Sencillo", descripcion: "Salchicha americana, papa ripio, queso rallado y salsas.", precio: 11000, etiqueta: "", foto: "" },
-      { nombre: "Perro Especial", descripcion: "Salchicha americana, tocineta, queso gratinado, maicitos y huevo de codorniz.", precio: 16000, etiqueta: "", foto: "" },
-      { nombre: "Perro Ranchero", descripcion: "Salchicha ranchera, chorizo, queso gratinado y cebolla caramelizada.", precio: 17000, etiqueta: "", foto: "", agotado: true }
+      { nombre: "Suizo Sencillo", descripcion: "Papa a la francesa, salchicha suiza, lechuga, ripio, salsas y queso costeño.", precio: 14000, etiqueta: "", foto: "" },
+      { nombre: "Suizo Especial", descripcion: "Papa a la francesa, salchicha suiza, lechuga, ripio, salsas, tocineta y queso mozarella.", precio: 18000, etiqueta: "", foto: "" },
+      { nombre: "Suizo De la casa", descripcion: "Papa a la francesa, salchicha suiza, lechuga, ripio, salsas, tocineta, carne de cerdo y queso mozarella.", precio: 25000, etiqueta: "", foto: "", agotado: true }
     ]
   },
   {
     categoria: "Salchipapas",
     productos: [
-      { nombre: "Salchipapa Sencilla", descripcion: "Papas a la francesa, salchicha, queso rallado y salsas.", precio: 13000, etiqueta: "", foto: "" },
-      { nombre: "Salchipapa Especial", descripcion: "Papas, salchicha, pollo desmechado, tocineta, maicitos y queso gratinado.", precio: 20000, etiqueta: "", foto: "" },
-      { nombre: "Salchipapa Familiar", descripcion: "Porción grande para 3 a 4 personas con carnes mixtas y queso gratinado.", precio: 42000, etiqueta: "Para compartir", foto: "" }
+      { nombre: "Salchipapa Sencilla", descripcion: "Papas a la francesa, salchicha, queso costeño, lechuga, ripio y salsas.", precio: 12000, etiqueta: "", foto: "" },
+      { nombre: "Salchipapa Especial", descripcion: "Papas a la francesa, salchicha, queso mozarella, lechuga, ripio y tocineta.", precio: 17000, etiqueta: "", foto: "" },
+      { nombre: "Salchipapa de la Casa", descripcion: "Papas a la francesa, salchicha, queso mozarella, lechuga, ripio carne de cerdo y tocineta.", precio: 25000, etiqueta: "Para compartir", foto: "" }
     ]
   },
   {
@@ -95,9 +95,10 @@ const MENU = [
   {
     categoria: "Bebidas",
     productos: [
-      { nombre: "Gaseosa personal", descripcion: "350 ml. Pregunta por los sabores disponibles.", precio: 3500, etiqueta: "", foto: "" },
-      { nombre: "Gaseosa 1,5 L", descripcion: "Ideal para compartir.", precio: 7000, etiqueta: "", foto: "" },
-      { nombre: "Agua", descripcion: "Botella de 600 ml.", precio: 3000, etiqueta: "", foto: "" }
+      { nombre: "Gaseosa personal", descripcion: "350 ml. Pregunta por los sabores disponibles.", precio: 4000, etiqueta: "", foto: "" },
+      { nombre: "Gaseosa 1,5 L Coca-Cola", descripcion: "Ideal para compartir.", precio: 8000, etiqueta: "", foto: "" },
+      { nombre: "Gaseosa 1,5 L Postobon", descripcion: "Ideal para compartir.", precio: 8000, etiqueta: "", foto: "" },
+      { nombre: "Jugo Hit", descripcion: "Botella de 500 ml.", precio: 4000, etiqueta: "", foto: "" }
     ]
   }
 ];
@@ -119,13 +120,14 @@ const PROMOS = {
 
 /* =====================================================================
    PEDIDOS POR WHATSAPP  —  edita aquí
-   Solo se activan si la dirección termina en ?pedir
-   (ej. https://exquisito-menu.vercel.app/?pedir). Sin ?pedir el menú
+   Solo se activan en la dirección /pedir
+   (https://exquisito-menu.vercel.app/pedir). En la dirección normal el menú
    queda solo para ver, como el del QR de las mesas.
    El horario para recibir pedidos es el mismo de NEGOCIO.horario.
    ===================================================================== */
 const PEDIDOS = {
-  whatsapp: "573023146654",        // 57 + número, sin espacios ni signos
+  whatsapp: "3002488405",        // 57 + número, sin espacios ni signos
+  costoDomicilio: 0,
   formasDePago: ["Efectivo", "Nequi", "Daviplata"]
 };
 </script>
@@ -648,7 +650,7 @@ body.con-barra-pedido main { padding-bottom: 88px; }
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const MODO_PEDIR = new URLSearchParams(location.search).has("pedir");
+  const MODO_PEDIR = /pedir/i.test(location.search + location.hash + location.pathname.replace(/index.html$/i, ""));
 
   const ICONO_PLATO =
     '<svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
